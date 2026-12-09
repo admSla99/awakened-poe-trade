@@ -1329,6 +1329,8 @@ function calcBasePercentile (item: ParsedItem) {
 
 function calcDisenchantDust (item: ParsedItem) {
   if (!item.info.unique?.disenchantValue) return
+  // Abyss Jewels cannot be disenchanted
+  if (item.category === ItemCategory.AbyssJewel) return
 
   let increaseByFactors = 0
 
